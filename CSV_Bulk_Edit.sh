@@ -1,11 +1,12 @@
 #!/bin/bash
 #Auteur : Maxime VALLET
-#Version 1.0
+#Version 1.1
 
 
+#option n°1 : nom du fichier (dans le rep d'exec du script)
 
 #Vérification de l'existence du fichier CSV
-if [ -f "$PWD/oph_original.csv" ]
+if [ -f "$PWD/$1" ]
 then
     #Rien
     :
@@ -23,8 +24,8 @@ fi
 ################################## VAR ##################################
 
 #Champs LiveSP
-declare -a LiveSP_Fields
-LiveSP_Fields=("ID CLient" "ID profile" "Nom client" "ID Site" "Nom Site" "ID CPE" "IP CPE" "SNMP CPE" "ID WAN" "Débit Down WAN" "Débit Up WAN" "Interface WAN" "ID DEX SITA" "Nom service SITA" "Interface WAN" "Type d'interface")
+declare -a CSV_Fields
+CSV_Fields=("ID CLient" "ID profile" "Nom client" "ID Site" "Nom Site" "ID CPE" "IP CPE" "SNMP CPE" "ID WAN" "Débit Down WAN" "Débit Up WAN" "Interface WAN" "ID DEX SITA" "Nom service SITA" "Interface WAN" "Type d'interface")
 
 #VAR
 declare -a CSV_Lines
@@ -44,15 +45,15 @@ default_options="3/4/8/9/11/12"
 sudo apt install -y gawk
 
 #Création du dossier de sortie
-mkdir -p ./CSV_Cleaner_Output
+mkdir -p ./CSV_Bulk_Edit_Output
 
 #Choix du nom du fichier de sortie
 clear
 echo
 c=0
-while [ $c -lt ${#LiveSP_Fields[@]} ]
+while [ $c -lt ${#CSV_Fields[@]} ]
 do
-    echo -e "Champ n°$c : \033[31m${LiveSP_Fields[$c]}\033[0m"
+    echo -e "Champ n°$c : \033[31m${CSV_Fields[$c]}\033[0m"
 
     ((c++))
 done
@@ -93,7 +94,7 @@ do
         d=0
         while [ $d -lt ${#CSV_Line[@]} ]
         do
-            echo -e "Champ n°$d : \033[31m${LiveSP_Fields[$d]}\033[0m  =>  \033[34m${CSV_Line[$d]}\033[0m"
+            echo -e "Champ n°$d : \033[31m${CSV_Fields[$d]}\033[0m  =>  \033[34m${CSV_Line[$d]}\033[0m"
 
             ((d++))
         done
@@ -135,7 +136,7 @@ do
             #Prompt
             clear
             echo
-            echo -e "Valeur actuelle champs \"\033[31m${LiveSP_Fields[$Field_ID]}\033[0m\"  =>  \033[34m${CSV_Line[$Field_ID]}\033[0m"
+            echo -e "Valeur actuelle champs \"\033[31m${CSV_Fields[$Field_ID]}\033[0m\"  =>  \033[34m${CSV_Line[$Field_ID]}\033[0m"
             echo
             echo
             read -rp "Merci d'écrire la nouvelle valeur : " Field_Value
@@ -156,7 +157,7 @@ do
             #Prompt
             clear
             echo
-            echo -e "Valeur actuelle champ \"\033[31m${LiveSP_Fields[$Field_ID]}\033[0m\"  =>  \033[34m${CSV_Line[$Field_ID]}\033[0m"
+            echo -e "Valeur actuelle champ \"\033[31m${CSV_Fields[$Field_ID]}\033[0m\"  =>  \033[34m${CSV_Line[$Field_ID]}\033[0m"
             echo
             echo
             read -rp "Merci d'écrire la nouvelle valeur : " Field_Value
@@ -176,7 +177,7 @@ do
         ((d++))
     done
 
-    echo ${CSV_Lines[$c]} > "./CSV_Cleaner_Output/${CSV_Line[$Field_Output_ID]}.csv"
+    echo ${CSV_Lines[$c]} > "./CSV_Bulk_Edit_Output/${CSV_Line[$Field_Output_ID]}.csv"
     
     ((c++))
 done
